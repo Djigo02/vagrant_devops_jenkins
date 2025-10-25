@@ -22,7 +22,7 @@ services:
           #Makes the Docker in Docker container available as the hostname docker within the jenkins network
 
   jenkins:
-    image: jenkins-devops:2.426.2-1
+    image: jenkins-devops:latest
     container_name: jenkins-container
     build:
       context: ./

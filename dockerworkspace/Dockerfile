@@ -1,4 +1,5 @@
-FROM jenkins/jenkins:2.426.2-jdk17
+#FROM jenkins/jenkins:2.426.2-jdk17
+FROM jenkins/jenkins:latest
 USER root
 RUN apt-get update && apt-get install -y lsb-release
 RUN curl -fsSLo /usr/share/keyrings/docker-archive-keyring.asc \
@@ -10,4 +11,5 @@ RUN echo "deb [arch=$(dpkg --print-architecture) \
 RUN apt-get update && apt-get install -y docker-ce-cli
 USER jenkins
 RUN jenkins-plugin-cli --plugins "blueocean docker-workflow"
+
 #https://www.jenkins.io/doc/book/installing/docker/
