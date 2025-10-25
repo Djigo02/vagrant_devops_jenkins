@@ -1,5 +1,5 @@
 Vagrant.configure("2") do |config|
-  
+  #server jenkins
   config.vm.define "jenkinsserver" do |jenkinsserver|
   
     jenkinsserver.vm.box = "bento/ubuntu-22.04"
@@ -22,7 +22,7 @@ Vagrant.configure("2") do |config|
     jenkinsserver.vm.provision "shell", path: "install-docker.sh"
     jenkinsserver.vm.provision "shell", path: "install-jenkins.sh"
   end
-
+  #server deploy
   config.vm.define "deployserver" do |deployserver|
   
     deployserver.vm.box = "bento/ubuntu-22.04"
