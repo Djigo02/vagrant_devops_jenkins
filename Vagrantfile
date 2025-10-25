@@ -1,26 +1,26 @@
 Vagrant.configure("2") do |config|
   
-  config.vm.define "dockerserver" do |dockerserver|
+  config.vm.define "jenkinsserver" do |jenkinsserver|
   
-    dockerserver.vm.box = "bento/ubuntu-22.04"
+    jenkinsserver.vm.box = "bento/ubuntu-22.04"
 
-    dockerserver.vm.box_check_update = false
+    jenkinsserver.vm.box_check_update = false
 
-    dockerserver.vm.network "forwarded_port", guest: 80, host: 80
-    dockerserver.vm.network "forwarded_port", guest: 8080, host: 8080
+    jenkinsserver.vm.network "forwarded_port", guest: 80, host: 80
+    jenkinsserver.vm.network "forwarded_port", guest: 8080, host: 8080
 
-    dockerserver.vm.network "private_network", type: "static", ip: "192.168.0.11"
+    jenkinsserver.vm.network "private_network", type: "static", ip: "192.168.0.11"
 
-    dockerserver.vm.synced_folder "./dockerworkspace", "/opt/docker/manifest"
+    jenkinsserver.vm.synced_folder "./dockerworkspace", "/opt/docker/manifest"
 
-    dockerserver.vm.provider "virtualbox" do |vb|
+    jenkinsserver.vm.provider "virtualbox" do |vb|
       vb.gui = false
-      vb.name = "dockerserver"
+      vb.name = "jenkinsserver"
       vb.memory = 2048
       vb.cpus = 2
     end
 
-    dockerserver.vm.provision "shell", path: "install-docker.sh"
-    dockerserver.vm.provision "shell", path: "install-jenkins.sh"
+    jenkinsserver.vm.provision "shell", path: "install-docker.sh"
+    jenkinsserver.vm.provision "shell", path: "install-jenkins.sh"
   end
 end
