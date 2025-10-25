@@ -6,7 +6,6 @@ Vagrant.configure("2") do |config|
 
     jenkinsserver.vm.box_check_update = false
 
-    jenkinsserver.vm.network "forwarded_port", guest: 80, host: 80
     jenkinsserver.vm.network "forwarded_port", guest: 8080, host: 8080
 
     jenkinsserver.vm.network "private_network", type: "static", ip: "192.168.0.11"
@@ -22,5 +21,25 @@ Vagrant.configure("2") do |config|
 
     jenkinsserver.vm.provision "shell", path: "install-docker.sh"
     jenkinsserver.vm.provision "shell", path: "install-jenkins.sh"
+  end
+
+  config.vm.define "deployserver" do |deployserver|
+  
+    deployserver.vm.box = "bento/ubuntu-22.04"
+
+    deployserver.vm.box_check_update = false
+
+    deployserver.vm.network "forwarded_port", guest: 80, host: 80
+
+    deployserver.vm.network "private_network", type: "static", ip: "192.168.0.12"
+
+    deployserver.vm.provider "virtualbox" do |vb|
+      vb.gui = false
+      vb.name = "deployserver"
+      vb.memory = 2048
+      vb.cpus = 2
+    end
+
+    deployserver.vm.provision "shell", path: "install-docker.sh"
   end
 end
